@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="kicker">STUDENT</view>
+  <view class="h1">{{user.nickname || '同学'}}</view>
+
+  <view class="card" wx:if="{{!joined}}">
+    <view class="h2">加入班级</view>
+    <text class="label">姓名</text>
+    <input class="input" placeholder="课堂上怎么称呼你" value="{{nickname}}" bindinput="onNick" />
+    <text class="label" style="margin-top:16rpx">6 位班级码</text>
+    <input class="input" maxlength="6" placeholder="例如 K7M2PQ" value="{{code}}" bindinput="onCode" />
+    <button class="btn btn-primary" style="width:100%;margin-top:24rpx" bindtap="join">加入</button>
+  </view>
+
+  <block wx:else>
+    <view class="muted">班级：{{className}}</view>
+    <view class="h2" style="margin-top:32rpx">活动</view>
+    <view class="empty" wx:if="{{!activities.length}}">老师还没有发布活动</view>
+    <view class="card" wx:for="{{activities}}" wx:key="_id" bindtap="openActivity" data-id="{{item._id}}" data-status="{{item.status}}">
+      <view class="row">
+        <view>
+          <view class="h2">{{item.title}}</view>
+          <view class="muted">{{item.status === 'published' ? '进行中' : (item.status === 'draft' ? '未发布' : '已结束')}}</view>
+        </view>
+        <view class="tag">进入</view>
+      </view>
+    </view>
+  </block>
+</view>

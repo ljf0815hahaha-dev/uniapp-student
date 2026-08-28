@@ -1,0 +1,34 @@
+<view class="page boot">
+  <view class="kicker">CLASSROOM</view>
+  <view class="h1">词条图谱课</view>
+  <view class="muted">一人一词 · 共同成图</view>
+
+  <view wx:if="{{loading}}" class="empty">正在进入课堂…</view>
+
+  <view wx:elif="{{needEnv}}" class="card">
+    <view class="h2">还差两步才能连上云</view>
+    <view class="muted">把 miniprogram/config.js 和 project.config.json 里的 YOUR_WX_APPID、YOUR_CLOUDBASE_ENV_ID 换成真实值，然后用微信开发者工具打开本项目。</view>
+  </view>
+
+  <block wx:else>
+    <view class="card" wx:if="{{!user.hasAdmin}}">
+      <view class="h2">还没有管理员</view>
+      <view class="muted">第一位进入的老师点下面，绑定为本班管理员。</view>
+      <input class="input" placeholder="你的姓名" value="{{nickname}}" bindinput="onNick" />
+      <button class="btn btn-primary" bindtap="becomeAdmin">成为管理员</button>
+    </view>
+
+    <view class="card">
+      <view class="h2">教师入口</view>
+      <view class="muted">已有教师码？填 6 位码升权。</view>
+      <input class="input" placeholder="教师码" maxlength="6" value="{{teacherCode}}" bindinput="onTeacherCode" />
+      <button class="btn btn-ink" bindtap="redeemTeacher">用教师码登录</button>
+    </view>
+
+    <view class="card">
+      <view class="h2">学生入口</view>
+      <view class="muted">向老师要 6 位班级码。</view>
+      <button class="btn btn-teal" bindtap="goStudent">我是学生</button>
+    </view>
+  </block>
+</view>

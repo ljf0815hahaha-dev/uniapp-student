@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="kicker">EXPLAIN</view>
+  <view class="h1">{{term.text}}</view>
+  <view class="muted">用自己的话解释这个词条。保存后会进入班级汇总文档。</view>
+  <textarea class="textarea" maxlength="800" placeholder="至少 4 个字" value="{{explanation}}" bindinput="onInput"></textarea>
+  <view class="muted" style="text-align:right">{{explanation.length}} / 800</view>
+  <button class="btn btn-primary" style="width:100%;margin-top:24rpx" bindtap="save">保存解释</button>
+  <button class="btn btn-teal" style="width:100%;margin-top:16rpx" bindtap="goBoard">进入知识图谱</button>
+</view>

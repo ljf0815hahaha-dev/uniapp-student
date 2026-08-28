@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/boot/index",
+    "pages/teacher/home/index",
+    "pages/teacher/class-edit/index",
+    "pages/teacher/activity-edit/index",
+    "pages/teacher/progress/index",
+    "pages/teacher/export/index",
+    "pages/student/home/index",
+    "pages/student/activity/index",
+    "pages/student/explain/index",
+    "pages/board/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1C1917",
+    "navigationBarTitleText": "词条图谱课",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F0E6",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true
+}

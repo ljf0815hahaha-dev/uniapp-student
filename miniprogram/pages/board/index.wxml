@@ -1,0 +1,39 @@
+<view class="board-page">
+  <canvas
+    type="2d"
+    id="board"
+    class="canvas"
+    disable-scroll="true"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  ></canvas>
+
+  <view class="hud">
+    <view class="hint">{{hint}}</view>
+  </view>
+
+  <view class="toolbar">
+    <view
+      wx:for="{{tools}}"
+      wx:key="id"
+      class="tool {{tool === item.id ? 'on' : ''}}"
+      bindtap="setTool"
+      data-id="{{item.id}}"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="palette">
+    <view
+      wx:for="{{colors}}"
+      wx:key="*this"
+      class="swatch {{color === item ? 'on' : ''}}"
+      style="background:{{item}}"
+      bindtap="setColor"
+      data-color="{{item}}"
+    ></view>
+    <view class="action" bindtap="removeSelected">删</view>
+    <view class="action" bindtap="exportImage" wx:if="{{isTeacher}}">导出</view>
+  </view>
+</view>

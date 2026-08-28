@@ -1,0 +1,13 @@
+node_modules/
+miniprogram_npm/
+cloudfunctions/**/node_modules/
+.DS_Store
+*.log
+project.private.config.json
+.vscode/
+.idea/
+dist/
+board-h5/dist/
+miniprogram/config.local.js
+.workbuddy/
+overview.md

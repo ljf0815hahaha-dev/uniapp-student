@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="kicker">PROGRESS</view>
+  <view class="h1">{{activity.title}}</view>
+  <view class="muted">已选 {{counts.selected}} / {{counts.total}} · 已写解释 {{counts.explained}}</view>
+
+  <view class="row" style="margin:24rpx 0;gap:12rpx">
+    <button class="btn btn-teal" bindtap="openBoard">进入图谱</button>
+    <button class="btn btn-ink" bindtap="openExport">导出</button>
+  </view>
+
+  <view class="card" wx:for="{{rows}}" wx:key="_id">
+    <view class="row">
+      <view class="h2">{{item.text}}</view>
+      <view class="tag {{item.studentNickname ? '' : 'tag-stone'}}">{{item.studentNickname || '未选'}}</view>
+    </view>
+    <view class="muted" wx:if="{{item.explanation}}">{{item.explanation}}</view>
+    <view class="muted" wx:else>尚未填写解释</view>
+  </view>
+</view>

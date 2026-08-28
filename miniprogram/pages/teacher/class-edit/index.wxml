@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="kicker">CLASS</view>
+  <view class="h1" wx:if="{{cls}}">{{cls.name}}</view>
+  <view class="h1" wx:else>新建班级</view>
+
+  <view class="card" wx:if="{{!cls}}">
+    <text class="label">班级名称</text>
+    <input class="input" placeholder="例如：高一（3）班语文" value="{{name}}" bindinput="onName" />
+    <button class="btn btn-primary" style="width:100%;margin-top:24rpx" bindtap="save">创建并生成学生码</button>
+  </view>
+
+  <block wx:if="{{cls}}">
+    <view class="card">
+      <view class="label">学生入班码</view>
+      <view class="code">{{cls.studentCode}}</view>
+      <button class="btn btn-ghost" style="width:100%;margin-top:20rpx" bindtap="copyCode">复制发给学生</button>
+    </view>
+    <button class="btn btn-ink" style="width:100%" bindtap="newActivity">发布新活动</button>
+    <view class="h2" style="margin-top:40rpx">活动</view>
+    <view class="empty" wx:if="{{!activities.length}}">还没有活动</view>
+    <view class="card" wx:for="{{activities}}" wx:key="_id" bindtap="openActivity" data-id="{{item._id}}" data-status="{{item.status}}">
+      <view class="row">
+        <view>
+          <view class="h2">{{item.title}}</view>
+          <view class="muted">{{item.selectedCount || 0}} / {{item.termCount || 0}} 已选</view>
+        </view>
+        <view class="tag {{item.status === 'published' ? '' : 'tag-stone'}}">{{item.status === 'published' ? '进行中' : (item.status === 'draft' ? '草稿' : '已结束')}}</view>
+      </view>
+    </view>
+  </block>
+</view>

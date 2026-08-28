@@ -1,0 +1,9 @@
+{
+  "desc": "课堂内部工具，不对搜索开放",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

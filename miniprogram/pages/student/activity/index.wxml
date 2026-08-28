@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="kicker">PICK ONE</view>
+  <view class="h1">{{activity.title || '词条'}}</view>
+  <view class="muted" wx:if="{{mine}}">你已选择「{{mine.text}}」</view>
+  <view class="muted" wx:else>每人只能选 1 个词条，选中后不可更换。</view>
+
+  <view class="row" style="margin:24rpx 0;gap:12rpx" wx:if="{{mine}}">
+    <button class="btn btn-primary" bindtap="goExplain">写解释</button>
+    <button class="btn btn-teal" bindtap="goBoard">进图谱</button>
+  </view>
+
+  <view class="grid">
+    <view
+      wx:for="{{terms}}"
+      wx:key="_id"
+      class="term {{item.mine ? 'mine' : ''}} {{item.taken && !item.mine ? 'taken' : ''}}"
+      bindtap="pick"
+      data-id="{{item._id}}"
+      data-taken="{{item.taken}}"
+      data-mine="{{item.mine}}"
+    >
+      {{item.text}}
+    </view>
+  </view>
+</view>

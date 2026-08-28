@@ -1,0 +1,7 @@
+.page .btn-primary {
+  width: 100%;
+  margin: 12rpx 0 24rpx;
+}
+.code {
+  margin-top: 8rpx;
+}

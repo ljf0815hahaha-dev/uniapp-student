@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="kicker">TEACHER</view>
+  <view class="h1">{{user.nickname || '老师'}}</view>
+  <view class="muted">{{user.role === 'admin' ? '管理员' : '教师'}}</view>
+
+  <view class="card" wx:if="{{user.role === 'admin'}}">
+    <view class="row">
+      <view>
+        <view class="label">教师升权码</view>
+        <view class="code">{{teacherCode || '------'}}</view>
+      </view>
+      <button class="btn btn-ghost" bindtap="rotateCode">换一码</button>
+    </view>
+    <view class="muted">把这 6 位发给其他老师。</view>
+  </view>
+
+  <button class="btn btn-primary" bindtap="createClass">新建班级</button>
+
+  <view class="h2" style="margin-top:40rpx">班级</view>
+  <view class="empty" wx:if="{{!classes.length}}">还没有班级</view>
+  <view class="card" wx:for="{{classes}}" wx:key="_id" bindtap="openClass" data-id="{{item._id}}">
+    <view class="row">
+      <view>
+        <view class="h2">{{item.name}}</view>
+        <view class="muted">学生码 {{item.studentCode}}</view>
+      </view>
+      <view class="tag">进入</view>
+    </view>
+  </view>
+</view>

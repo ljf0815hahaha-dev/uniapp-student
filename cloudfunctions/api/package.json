@@ -1,0 +1,12 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "词条图谱课云函数入口",
+  "main": "index.js",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "pdf-lib": "^1.17.1",
+    "wx-server-sdk": "~3.0.1",
+    "xlsx": "^0.18.5"
+  }
+}

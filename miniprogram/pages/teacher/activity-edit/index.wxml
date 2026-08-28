@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="kicker">TERMS</view>
+  <view class="h1">录入 100～150 个词条</view>
+  <view class="muted">一行一个，或用逗号 / 分号分隔。也可从微信聊天导入 Excel。</view>
+
+  <view class="card">
+    <view class="row">
+      <view class="h2">当前 {{count}} 个</view>
+      <view class="tag {{count > 150 ? 'tag-warn' : ''}}">上限 150</view>
+    </view>
+    <textarea class="textarea" placeholder="光合作用&#10;线粒体&#10;酶…" value="{{raw}}" bindinput="onRaw" maxlength="8000"></textarea>
+    <view class="stack" style="margin-top:20rpx">
+      <button class="btn btn-ghost" bindtap="pickExcel">从聊天导入 Excel</button>
+      <button class="btn btn-ink" bindtap="saveDraft">保存草稿</button>
+      <button class="btn btn-primary" bindtap="publish">发布并生成图谱节点</button>
+    </view>
+  </view>
+</view>

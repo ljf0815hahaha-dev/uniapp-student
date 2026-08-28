@@ -1,0 +1,24 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.term {
+  padding: 16rpx 22rpx;
+  border-radius: 12rpx;
+  background: #fffcf6;
+  border: 2rpx solid rgba(28, 25, 23, 0.12);
+  font-size: 26rpx;
+}
+.term.taken {
+  background: #e7e5e0;
+  color: #8a837a;
+  text-decoration: line-through;
+}
+.term.mine {
+  background: #0f766e;
+  color: #f0fdfa;
+  border-color: #0f766e;
+  text-decoration: none;
+}
+.row .btn { flex: 1; }
